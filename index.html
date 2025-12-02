@@ -1,0 +1,4126 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lifeshift - Premium Warmtekussens | 5+ Jaar Vertrouwd</title>
+    <meta name="description" content="Ontdek premium warmtekussens van Lifeshift. 5+ jaar ervaring, 10.000+ tevreden klanten. Gratis verzending, 30 dagen retour.">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* ========== PREMIUM PRELOADER ========== */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0a0a1a 0%, #12122a 50%, #0a0a1a 100%);
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+            overflow: hidden;
+        }
+
+        .preloader::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1), transparent 60%);
+            animation: preloaderGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes preloaderGlow {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+        }
+
+        .preloader.fade-out {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .preloader-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .preloader-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 64px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 60px;
+            opacity: 0;
+            animation: fadeSlideIn 1s ease forwards 0.3s;
+            text-shadow: 0 0 40px rgba(212, 175, 55, 0.3);
+        }
+
+        .preloader-logo span {
+            background: linear-gradient(135deg, #d4af37, #f4d03f, #fff5cc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        @keyframes fadeSlideIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(-30px);
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0);
+            }
+        }
+
+        /* Hexagon Loader */
+        .preloader-hexagon {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hexagon-container {
+            position: relative;
+            width: 80px;
+            height: 80px;
+        }
+
+        .hexagon {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hexagon svg {
+            width: 100%;
+            height: 100%;
+            animation: rotateHex 3s linear infinite;
+        }
+
+        .hexagon svg polygon {
+            fill: none;
+            stroke: url(#goldGradient);
+            stroke-width: 2;
+            stroke-dasharray: 300;
+            stroke-dashoffset: 300;
+            animation: drawHex 2s ease-in-out infinite;
+        }
+
+        @keyframes rotateHex {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes drawHex {
+            0%, 100% { stroke-dashoffset: 300; }
+            50% { stroke-dashoffset: 0; }
+        }
+
+        /* Orbiting Dots */
+        .orbit-container {
+            position: absolute;
+            width: 140px;
+            height: 140px;
+            animation: orbitRotate 4s linear infinite;
+        }
+
+        @keyframes orbitRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .orbit-dot {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: linear-gradient(135deg, #d4af37, #f4d03f);
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.8), 0 0 40px rgba(212, 175, 55, 0.4);
+        }
+
+        .orbit-dot:nth-child(1) {
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: dotPulse 1s ease-in-out infinite;
+        }
+
+        .orbit-dot:nth-child(2) {
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: dotPulse 1s ease-in-out infinite 0.5s;
+        }
+
+        .orbit-dot:nth-child(3) {
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            animation: dotPulse 1s ease-in-out infinite 0.25s;
+        }
+
+        .orbit-dot:nth-child(4) {
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            animation: dotPulse 1s ease-in-out infinite 0.75s;
+        }
+
+        @keyframes dotPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.6; }
+        }
+
+        /* Center Icon */
+        .preloader-icon {
+            position: absolute;
+            font-size: 32px;
+            animation: iconPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes iconPulse {
+            0%, 100% { transform: scale(1); filter: brightness(1); }
+            50% { transform: scale(1.1); filter: brightness(1.3); }
+        }
+
+        /* Loading Text with Wave */
+        .preloader-text {
+            margin-top: 50px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            color: #6a6a8a;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            opacity: 0;
+            animation: fadeSlideIn 1s ease forwards 0.6s;
+            display: flex;
+            gap: 3px;
+        }
+
+        .preloader-text span {
+            display: inline-block;
+            animation: wave 1.5s ease-in-out infinite;
+        }
+
+        .preloader-text span:nth-child(1) { animation-delay: 0s; }
+        .preloader-text span:nth-child(2) { animation-delay: 0.05s; }
+        .preloader-text span:nth-child(3) { animation-delay: 0.1s; }
+        .preloader-text span:nth-child(4) { animation-delay: 0.15s; }
+        .preloader-text span:nth-child(5) { animation-delay: 0.2s; }
+        .preloader-text span:nth-child(6) { animation-delay: 0.25s; }
+        .preloader-text span:nth-child(7) { animation-delay: 0.3s; }
+
+        @keyframes wave {
+            0%, 100% { transform: translateY(0); color: #6a6a8a; }
+            50% { transform: translateY(-8px); color: #d4af37; }
+        }
+
+        /* Progress Bar */
+        .preloader-progress {
+            width: 250px;
+            height: 4px;
+            background: rgba(212, 175, 55, 0.15);
+            border-radius: 10px;
+            margin-top: 30px;
+            overflow: hidden;
+            opacity: 0;
+            animation: fadeSlideIn 1s ease forwards 0.8s;
+            position: relative;
+        }
+
+        .preloader-progress::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.3), transparent);
+            animation: shimmerProgress 1.5s ease-in-out infinite;
+        }
+
+        @keyframes shimmerProgress {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .preloader-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #d4af37, #f4d03f);
+            border-radius: 10px;
+            animation: loadProgress 2s ease-in-out forwards;
+        }
+
+        @keyframes loadProgress {
+            0% { width: 0%; }
+            50% { width: 70%; }
+            100% { width: 100%; }
+        }
+
+        /* Hide body scroll during preload */
+        body.loading {
+            overflow: hidden;
+        }
+
+        :root {
+            --bg-dark: #0a0a1a;
+            --bg-card: #12122a;
+            --bg-card-hover: #1a1a3e;
+            --primary-purple: #1e1e4a;
+            --secondary-purple: #2d2d6a;
+            --accent-gold: #d4af37;
+            --accent-gold-light: #f4d03f;
+            --accent-gold-glow: rgba(212, 175, 55, 0.3);
+            --text-white: #ffffff;
+            --text-gray: #a0a0b8;
+            --text-muted: #6a6a8a;
+            --border-color: rgba(212, 175, 55, 0.2);
+            --glass-bg: rgba(30, 30, 74, 0.6);
+            --glass-border: rgba(212, 175, 55, 0.15);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            line-height: 1.6;
+            color: var(--text-white);
+            background: var(--bg-dark);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Glowing Orbs Background */
+        .glow-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .orb-1 {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.15), transparent 70%);
+            top: -200px;
+            right: -200px;
+        }
+
+        .orb-2 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(45, 45, 106, 0.4), transparent 70%);
+            bottom: 30%;
+            left: -200px;
+        }
+
+        .orb-3 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1), transparent 70%);
+            bottom: -100px;
+            right: 10%;
+        }
+
+        /* Top Announcement Bar */
+        .announcement-bar {
+            background: linear-gradient(90deg, var(--accent-gold), var(--accent-gold-light), var(--accent-gold));
+            background-size: 200% 100%;
+            animation: shimmer 3s ease-in-out infinite;
+            color: var(--bg-dark);
+            text-align: center;
+            padding: 14px 20px;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            position: relative;
+            z-index: 1001;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .announcement-bar span {
+            margin: 0 15px;
+            opacity: 0.6;
+        }
+
+        /* Navigation */
+        header {
+            background: rgba(10, 10, 26, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--text-white);
+            text-decoration: none;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta .btn-cart {
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+            color: var(--bg-dark);
+            padding: 14px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 20px var(--accent-gold-glow);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-cta .btn-cart:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px var(--accent-gold-glow);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 80px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1631049035182-249067d7618e?w=1920&h=1080&fit=crop') center/cover;
+            opacity: 0.08;
+            z-index: 0;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 80px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            padding: 12px 24px;
+            border-radius: 50px;
+            margin-bottom: 30px;
+            font-size: 14px;
+            color: var(--accent-gold);
+            font-weight: 600;
+        }
+
+        .hero-badge .pulse {
+            width: 10px;
+            height: 10px;
+            background: var(--accent-gold);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        .hero-text h1 {
+            font-size: 72px;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            letter-spacing: -2px;
+        }
+
+        .hero-text h1 .gradient-text {
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light), #fff5cc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-text p {
+            font-size: 20px;
+            color: var(--text-gray);
+            margin-bottom: 40px;
+            line-height: 1.8;
+            max-width: 540px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .stat-item {
+            text-align: left;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 52px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-top: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+            color: var(--bg-dark);
+            padding: 20px 45px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 40px var(--accent-gold-glow);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 20px 50px var(--accent-gold-glow);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-white);
+            padding: 20px 45px;
+            border: 2px solid var(--border-color);
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .hero-visual {
+            position: relative;
+        }
+
+        .hero-image-container {
+            position: relative;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-image-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), transparent);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .hero-image-container img {
+            width: 100%;
+            height: 550px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .floating-card {
+            position: absolute;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 20px 25px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .floating-card.card-1 {
+            bottom: 40px;
+            left: -60px;
+            animation-delay: 0s;
+        }
+
+        .floating-card.card-2 {
+            top: 40px;
+            right: -40px;
+            animation-delay: 1s;
+        }
+
+        .floating-card .card-icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .floating-card .card-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-white);
+        }
+
+        .floating-card .card-subtext {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Trust Section - Premium Design */
+        .trust-section {
+            padding: 100px 40px;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .trust-section::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.08), transparent 60%);
+            pointer-events: none;
+        }
+
+        .trust-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            position: relative;
+        }
+
+        .trust-item {
+            position: relative;
+            padding: 50px 35px;
+            background: linear-gradient(145deg, rgba(18, 18, 42, 0.9), rgba(30, 30, 74, 0.6));
+            border: 1px solid transparent;
+            border-radius: 30px;
+            text-align: center;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+        }
+
+        .trust-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 30px;
+            padding: 2px;
+            background: linear-gradient(145deg, rgba(212, 175, 55, 0.3), transparent, rgba(212, 175, 55, 0.1));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .trust-item::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(212, 175, 55, 0.1), transparent 30%);
+            animation: rotateGlow 8s linear infinite;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        @keyframes rotateGlow {
+            100% { transform: rotate(360deg); }
+        }
+
+        .trust-item:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(212, 175, 55, 0.2), 0 0 80px rgba(212, 175, 55, 0.1);
+        }
+
+        .trust-item:hover::after {
+            opacity: 1;
+        }
+
+        .trust-icon-wrapper {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 30px;
+        }
+
+        .trust-icon-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+            border-radius: 28px;
+            transform: rotate(45deg);
+            transition: all 0.5s;
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.4);
+        }
+
+        .trust-item:hover .trust-icon-bg {
+            transform: rotate(45deg) scale(1.1);
+            box-shadow: 0 20px 50px rgba(212, 175, 55, 0.5);
+        }
+
+        .trust-icon {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+            filter: grayscale(100%) brightness(0);
+        }
+
+        .trust-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light), #fff5cc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            line-height: 1;
+        }
+
+        .trust-text h3 {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-white);
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        .trust-text p {
+            font-size: 14px;
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        .trust-divider {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1px;
+            height: 60%;
+            background: linear-gradient(180deg, transparent, rgba(212, 175, 55, 0.3), transparent);
+        }
+
+        .trust-item:last-child .trust-divider {
+            display: none;
+        }
+
+        /* Trust Section Stats Animation */
+        @keyframes countUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .trust-item:nth-child(1) { animation: countUp 0.6s ease-out 0.1s both; }
+        .trust-item:nth-child(2) { animation: countUp 0.6s ease-out 0.2s both; }
+        .trust-item:nth-child(3) { animation: countUp 0.6s ease-out 0.3s both; }
+        .trust-item:nth-child(4) { animation: countUp 0.6s ease-out 0.4s both; }
+
+        /* Section Headers - Premium Design */
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 80px;
+            position: relative;
+        }
+
+        .section-header::before {
+            content: '';
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+        }
+
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: var(--accent-gold);
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-tag::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.2), transparent);
+            animation: tagShine 3s ease-in-out infinite;
+        }
+
+        @keyframes tagShine {
+            0% { left: -100%; }
+            50%, 100% { left: 100%; }
+        }
+
+        .section-tag .tag-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-gold);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        .section-header h2 {
+            font-size: 56px;
+            font-weight: 700;
+            color: var(--text-white);
+            margin-bottom: 25px;
+            letter-spacing: -2px;
+            line-height: 1.2;
+        }
+
+        .section-header h2 .gold {
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light), #fff5cc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-header p {
+            font-size: 18px;
+            color: var(--text-gray);
+            line-height: 1.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section-header .decorative-line {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .decorative-line span {
+            width: 60px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold));
+        }
+
+        .decorative-line span:last-child {
+            background: linear-gradient(90deg, var(--accent-gold), transparent);
+        }
+
+        .decorative-line .diamond {
+            width: 10px;
+            height: 10px;
+            background: var(--accent-gold);
+            transform: rotate(45deg);
+        }
+
+        /* Features Section - Premium Design */
+        .features-section {
+            padding: 140px 40px;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .features-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse 80% 50% at 50% 0%, rgba(212, 175, 55, 0.08), transparent),
+                radial-gradient(ellipse 60% 40% at 100% 100%, rgba(45, 45, 106, 0.2), transparent);
+            pointer-events: none;
+        }
+
+        .features-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            position: relative;
+        }
+
+        .feature-card {
+            background: linear-gradient(165deg, rgba(18, 18, 42, 0.95), rgba(10, 10, 26, 0.9));
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold), var(--accent-gold-light), var(--accent-gold), transparent);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .feature-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, rgba(212, 175, 55, 0.05), transparent 50%);
+            opacity: 0;
+            transition: opacity 0.4s;
+            pointer-events: none;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: var(--accent-gold);
+            box-shadow: 
+                0 30px 60px rgba(212, 175, 55, 0.2),
+                0 0 0 1px rgba(212, 175, 55, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .feature-card:hover::before,
+        .feature-card:hover::after {
+            opacity: 1;
+        }
+
+        .feature-image {
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .feature-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(212, 175, 55, 0.1), transparent);
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .feature-card:hover .feature-image::before {
+            opacity: 1;
+        }
+
+        .feature-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(transparent, rgba(18, 18, 42, 1));
+            z-index: 2;
+        }
+
+        .feature-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .feature-card:hover .feature-image img {
+            transform: scale(1.15);
+        }
+
+        .feature-number {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-family: 'Playfair Display', serif;
+            font-size: 64px;
+            font-weight: 800;
+            color: rgba(212, 175, 55, 0.1);
+            line-height: 1;
+            z-index: 3;
+            transition: all 0.4s;
+        }
+
+        .feature-card:hover .feature-number {
+            color: rgba(212, 175, 55, 0.25);
+            transform: scale(1.1);
+        }
+
+        .feature-content {
+            padding: 35px 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .feature-icon-badge {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(145deg, var(--primary-purple), var(--secondary-purple));
+            border: 2px solid var(--accent-gold);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            margin: -75px auto 25px;
+            position: relative;
+            z-index: 10;
+            box-shadow: 
+                0 15px 35px rgba(0, 0, 0, 0.4),
+                0 0 20px rgba(212, 175, 55, 0.2);
+            transition: all 0.4s;
+        }
+
+        .feature-card:hover .feature-icon-badge {
+            transform: translateY(-5px) rotate(5deg);
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.5),
+                0 0 30px rgba(212, 175, 55, 0.4);
+        }
+
+        .feature-content h3 {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-white);
+            margin-bottom: 15px;
+            transition: color 0.3s;
+        }
+
+        .feature-card:hover .feature-content h3 {
+            color: var(--accent-gold);
+        }
+
+        .feature-content p {
+            font-size: 15px;
+            color: var(--text-gray);
+            line-height: 1.8;
+        }
+
+        .feature-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 20px;
+            color: var(--accent-gold);
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.4s;
+        }
+
+        .feature-card:hover .feature-link {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .feature-link:hover {
+            gap: 12px;
+        }
+
+        /* Products Section */
+        .products-section {
+            padding: 120px 40px;
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(180deg, transparent, var(--bg-card) 50%, transparent);
+        }
+
+        .products-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            overflow: hidden;
+            transition: all 0.4s;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--accent-gold);
+            box-shadow: 0 30px 60px rgba(212, 175, 55, 0.2);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+            color: var(--bg-dark);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 800;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            z-index: 10;
+            box-shadow: 0 5px 20px var(--accent-gold-glow);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 320px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(transparent, var(--bg-card));
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.08);
+        }
+
+        .product-info {
+            padding: 35px;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .stars {
+            color: var(--accent-gold);
+            font-size: 16px;
+            letter-spacing: 2px;
+        }
+
+        .rating-count {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .product-info h3 {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-white);
+            margin-bottom: 12px;
+        }
+
+        .product-description {
+            font-size: 14px;
+            color: var(--text-gray);
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .product-features-list {
+            list-style: none;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: var(--glass-bg);
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .product-features-list li {
+            font-size: 14px;
+            color: var(--text-gray);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .product-features-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .product-features-list li::before {
+            content: '✓';
+            color: var(--accent-gold);
+            font-weight: 700;
+        }
+
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .current-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--accent-gold);
+        }
+
+        .old-price {
+            font-size: 20px;
+            color: var(--text-muted);
+            text-decoration: line-through;
+        }
+
+        .discount-badge {
+            background: #dc2626;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .btn-add-cart {
+            width: 100%;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+            color: var(--bg-dark);
+            padding: 18px;
+            border: none;
+            border-radius: 16px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-add-cart:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px var(--accent-gold-glow);
+        }
+
+        /* Benefits Section - Split Layout */
+        .benefits-section {
+            padding: 120px 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .benefits-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+            align-items: center;
+        }
+
+        .benefits-visual {
+            position: relative;
+        }
+
+        .benefits-image-main {
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.4);
+            position: relative;
+        }
+
+        .benefits-image-main::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), transparent);
+            z-index: 1;
+        }
+
+        .benefits-image-main img {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .benefits-floating-stats {
+            position: absolute;
+            bottom: -40px;
+            right: -40px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--accent-gold);
+            border-radius: 24px;
+            padding: 30px 40px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .benefits-floating-stats .stat-big {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--accent-gold);
+            line-height: 1;
+        }
+
+        .benefits-floating-stats .stat-text {
+            font-size: 14px;
+            color: var(--text-gray);
+            margin-top: 5px;
+        }
+
+        .benefits-content {
+            padding-left: 20px;
+        }
+
+        .benefits-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+            color: var(--bg-dark);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+        }
+
+        .benefits-content h2 {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--text-white);
+            margin-bottom: 25px;
+            line-height: 1.2;
+        }
+
+        .benefits-content > p {
+            font-size: 18px;
+            color: var(--text-gray);
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        .benefits-list {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .benefit-item {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            padding: 25px;
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+
+        .benefit-item:hover {
+            border-color: var(--accent-gold);
+            transform: translateX(10px);
+        }
+
+        .benefit-icon {
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            flex-shrink: 0;
+        }
+
+        .benefit-text h4 {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-white);
+            margin-bottom: 6px;
+        }
+
+        .benefit-text p {
+            font-size: 14px;
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        /* Easy Care Section - Reversed Layout */
+        .care-section {
+            padding: 120px 40px;
+            position: relative;
+            z-index: 1;
+            background: var(--bg-card);
+        }
+
+        .care-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+            align-items: center;
+        }
+
+        .care-content h2 {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--text-white);
+            margin-bottom: 25px;
+            line-height: 1.2;
+        }
+
+        .care-content .lead {
+            font-size: 18px;
+            color: var(--accent-gold);
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .care-content > p {
+            font-size: 16px;
+            color: var(--text-gray);
+            line-height: 1.8;
+            margin-bottom: 35px;
+        }
+
+        .care-features {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .care-feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 14px 22px;
+            border-radius: 50px;
+            font-weight: 600;
+            color: var(--text-white);
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .care-feature:hover {
+            border-color: var(--accent-gold);
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .care-feature .icon {
+            font-size: 20px;
+        }
+
+        .care-visual {
+            position: relative;
+        }
+
+        .care-image-main {
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.4);
+        }
+
+        .care-image-main img {
+            width: 100%;
+            height: 550px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            padding: 120px 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonials-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 40px;
+            position: relative;
+            transition: all 0.4s;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 30px;
+            right: 35px;
+            font-family: 'Playfair Display', serif;
+            font-size: 100px;
+            color: var(--accent-gold);
+            opacity: 0.15;
+            line-height: 1;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-gold);
+            box-shadow: 0 20px 50px rgba(212, 175, 55, 0.15);
+        }
+
+        .testimonial-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+
+        .testimonial-stars {
+            color: var(--accent-gold);
+            font-size: 20px;
+            letter-spacing: 3px;
+        }
+
+        .verified-badge {
+            background: rgba(34, 197, 94, 0.2);
+            color: #22c55e;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .testimonial-text {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--text-gray);
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding-top: 25px;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .author-avatar {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-purple), var(--secondary-purple));
+            border: 2px solid var(--accent-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-gold);
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .author-info h4 {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-white);
+            margin-bottom: 4px;
+        }
+
+        .author-info p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* Marketplace Reviews */
+        .marketplace-section {
+            padding: 100px 40px;
+            background: linear-gradient(135deg, var(--primary-purple), var(--secondary-purple));
+            position: relative;
+            z-index: 1;
+        }
+
+        .marketplace-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="1" fill="rgba(212,175,55,0.1)"/></svg>') repeat;
+            background-size: 30px 30px;
+        }
+
+        .marketplace-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .marketplace-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .marketplace-header h2 {
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--text-white);
+            margin-bottom: 15px;
+        }
+
+        .marketplace-header p {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .marketplace-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .marketplace-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 35px;
+            transition: all 0.3s;
+        }
+
+        .marketplace-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .marketplace-source {
+            margin-bottom: 20px;
+        }
+
+        .source-tag {
+            background: var(--accent-gold);
+            color: var(--bg-dark);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .marketplace-stars {
+            color: var(--accent-gold);
+            font-size: 22px;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+        }
+
+        .marketplace-quote {
+            font-size: 15px;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 25px;
+            font-style: italic;
+        }
+
+        .marketplace-author {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .marketplace-author .name {
+            font-weight: 700;
+            color: var(--text-white);
+        }
+
+        .marketplace-author .location {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            padding: 120px 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .faq-item:hover {
+            border-color: rgba(212, 175, 55, 0.5);
+        }
+
+        .faq-item.active {
+            border-color: var(--accent-gold);
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.15);
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 28px 35px;
+            cursor: pointer;
+        }
+
+        .faq-question h3 {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-white);
+        }
+
+        .faq-toggle {
+            width: 40px;
+            height: 40px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--accent-gold);
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+
+        .faq-item.active .faq-toggle {
+            background: var(--accent-gold);
+            color: var(--bg-dark);
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+        }
+
+        .faq-answer p {
+            padding: 0 35px 28px;
+            font-size: 16px;
+            color: var(--text-gray);
+            line-height: 1.8;
+        }
+
+        /* CTA Section - Premium Design */
+        .cta-section {
+            padding: 150px 40px;
+            background: linear-gradient(135deg, #0a0a1a 0%, #1e1e4a 50%, #0a0a1a 100%);
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse 80% 60% at 50% 50%, rgba(212, 175, 55, 0.15), transparent),
+                radial-gradient(circle at 20% 80%, rgba(45, 45, 106, 0.3), transparent 40%),
+                radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.1), transparent 40%);
+            pointer-events: none;
+        }
+
+        .cta-section::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+        }
+
+        .cta-decoration {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .cta-decoration-1 {
+            top: -200px;
+            left: -200px;
+            animation: rotateSlow 30s linear infinite;
+        }
+
+        .cta-decoration-2 {
+            bottom: -200px;
+            right: -200px;
+            animation: rotateSlow 25s linear infinite reverse;
+        }
+
+        .cta-decoration-3 {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            border-color: rgba(212, 175, 55, 0.05);
+        }
+
+        @keyframes rotateSlow {
+            to { transform: rotate(360deg); }
+        }
+
+        .cta-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+            color: var(--bg-dark);
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 35px;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .cta-content h2 {
+            font-size: 64px;
+            font-weight: 700;
+            color: var(--text-white);
+            margin-bottom: 30px;
+            line-height: 1.15;
+            letter-spacing: -2px;
+        }
+
+        .cta-content h2 .cta-gold {
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light), #fff5cc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .cta-content > p {
+            font-size: 20px;
+            color: var(--text-gray);
+            margin-bottom: 50px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+        }
+
+        .cta-guarantees {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .cta-guarantee {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 25px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-white);
+            transition: all 0.3s;
+        }
+
+        .cta-guarantee:hover {
+            background: rgba(212, 175, 55, 0.2);
+            border-color: var(--accent-gold);
+            transform: translateY(-3px);
+        }
+
+        .cta-guarantee .check {
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+            color: var(--bg-dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .btn-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+            color: var(--bg-dark);
+            padding: 24px 60px;
+            border-radius: 60px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 18px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 
+                0 15px 40px rgba(212, 175, 55, 0.4),
+                0 0 0 0 rgba(212, 175, 55, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 
+                0 25px 60px rgba(212, 175, 55, 0.5),
+                0 0 0 4px rgba(212, 175, 55, 0.2);
+        }
+
+        .btn-cta:hover::before {
+            left: 100%;
+        }
+
+        .btn-cta-secondary {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .btn-cta-secondary:hover {
+            color: var(--accent-gold);
+            gap: 12px;
+        }
+
+        .cta-trust {
+            margin-top: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .cta-trust-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .cta-trust-item span {
+            font-size: 20px;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--bg-dark);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 999;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.5);
+        }
+
+        .back-to-top::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 50%;
+            animation: pulseRing 2s ease-out infinite;
+        }
+
+        @keyframes pulseRing {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(1.4); opacity: 0; }
+        }
+
+        /* Cursor Glow Effect */
+        .cursor-glow {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.08), transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            transform: translate(-50%, -50%);
+            transition: opacity 0.3s;
+        }
+
+        /* Animated Background Grid */
+        .bg-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(rgba(212, 175, 55, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(212, 175, 55, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Scroll Progress Bar */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-gold), var(--accent-gold-light));
+            width: 0%;
+            z-index: 10000;
+            transition: width 0.1s;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-dark);
+            border-top: 1px solid var(--glass-border);
+            padding: 80px 40px 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.5fr repeat(4, 1fr);
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .footer-brand .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--text-white);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        .footer-brand .footer-logo span {
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-brand p {
+            font-size: 15px;
+            color: var(--text-gray);
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            text-decoration: none;
+            color: var(--bg-dark);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.5);
+        }
+
+        .social-link:hover::before {
+            left: 100%;
+        }
+
+        .social-link i {
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-section h3 {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--accent-gold);
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 14px;
+        }
+
+        .footer-section a {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent-gold);
+            padding-left: 5px;
+        }
+
+        .footer-contact p {
+            font-size: 14px;
+            color: var(--text-gray);
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .footer-contact strong {
+            color: var(--text-white);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 40px;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .footer-bottom p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .payment-methods {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .payment-methods i {
+            font-size: 28px;
+            color: var(--text-gray);
+            transition: all 0.3s;
+        }
+
+        .payment-methods i:hover {
+            color: var(--accent-gold);
+            transform: scale(1.1);
+        }
+
+        .footer-credit {
+            text-align: center;
+            padding: 25px 0;
+            margin-top: 30px;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .footer-credit p {
+            font-size: 14px;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+
+        .footer-credit .heart {
+            color: #ef4444;
+            animation: heartbeat 1.5s ease infinite;
+            display: inline-block;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .footer-credit .credit-name {
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+        }
+
+        /* ========== RESPONSIVE DESIGN ========== */
+        
+        /* Large Tablets & Small Desktops */
+        @media (max-width: 1200px) {
+            .hero-text h1 {
+                font-size: 56px;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .cta-content h2 {
+                font-size: 48px;
+            }
+
+            .benefits-container,
+            .care-container {
+                gap: 60px;
+            }
+        }
+
+        /* Tablets */
+        @media (max-width: 968px) {
+            /* Navigation */
+            nav {
+                padding: 15px 25px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .logo {
+                font-size: 26px;
+            }
+
+            .nav-cta .btn-cart {
+                padding: 12px 20px;
+                font-size: 13px;
+            }
+
+            /* Hero Section */
+            .hero {
+                padding: 60px 25px;
+                min-height: auto;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 50px;
+            }
+
+            .hero-text h1 {
+                font-size: 42px;
+            }
+
+            .hero-text p {
+                max-width: 100%;
+                font-size: 17px;
+            }
+
+            .hero-badge {
+                padding: 10px 20px;
+                font-size: 12px;
+            }
+
+            .hero-stats {
+                justify-content: center;
+                gap: 35px;
+            }
+
+            .stat-number {
+                font-size: 42px;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .btn-primary, .btn-outline {
+                padding: 16px 35px;
+                font-size: 15px;
+            }
+
+            .hero-visual {
+                order: -1;
+            }
+
+            .hero-image-container img {
+                height: 400px;
+            }
+
+            .floating-card {
+                display: none;
+            }
+
+            /* Trust Section */
+            .trust-section {
+                padding: 60px 25px;
+            }
+
+            .trust-content {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 25px;
+            }
+
+            .trust-item {
+                padding: 35px 25px;
+            }
+
+            .trust-divider {
+                display: none;
+            }
+
+            .trust-icon-wrapper {
+                width: 80px;
+                height: 80px;
+                margin-bottom: 20px;
+            }
+
+            .trust-number {
+                font-size: 36px;
+            }
+
+            .trust-text h3 {
+                font-size: 16px;
+            }
+
+            .trust-text p {
+                font-size: 13px;
+            }
+
+            /* Sections */
+            .features-section,
+            .products-section,
+            .benefits-section,
+            .care-section,
+            .testimonials-section,
+            .faq-section {
+                padding: 80px 25px;
+            }
+
+            .section-header {
+                margin-bottom: 50px;
+            }
+
+            .section-header h2 {
+                font-size: 36px;
+            }
+
+            .section-header p {
+                font-size: 16px;
+            }
+
+            /* Benefits & Care */
+            .benefits-container,
+            .care-container {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+
+            .benefits-image-main img,
+            .care-image-main img {
+                height: 400px;
+            }
+
+            .benefits-content h2,
+            .care-content h2 {
+                font-size: 36px;
+            }
+
+            .benefits-floating-stats {
+                bottom: -20px;
+                right: 20px;
+                padding: 20px 30px;
+            }
+
+            .benefits-floating-stats .stat-big {
+                font-size: 36px;
+            }
+
+            /* Testimonials & Marketplace */
+            .testimonials-grid,
+            .marketplace-grid {
+                grid-template-columns: 1fr;
+                max-width: 600px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .testimonial-card,
+            .marketplace-card {
+                padding: 30px;
+            }
+
+            /* CTA Section */
+            .cta-section {
+                padding: 100px 25px;
+            }
+
+            .cta-content h2 {
+                font-size: 38px;
+            }
+
+            .cta-guarantees {
+                gap: 20px;
+            }
+
+            .cta-guarantee {
+                padding: 12px 18px;
+                font-size: 14px;
+            }
+
+            .btn-cta {
+                padding: 18px 40px;
+                font-size: 16px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            /* Footer */
+            footer {
+                padding: 60px 25px 30px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 40px;
+            }
+
+            .footer-brand {
+                grid-column: span 2;
+                text-align: center;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+        }
+
+        /* Mobile Phones */
+        @media (max-width: 640px) {
+            /* Announcement Bar */
+            .announcement-bar {
+                padding: 10px 15px;
+                font-size: 11px;
+                letter-spacing: 0.5px;
+            }
+
+            .announcement-bar span {
+                margin: 0 8px;
+            }
+
+            /* Navigation */
+            nav {
+                padding: 12px 20px;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+
+            .nav-cta .btn-cart {
+                padding: 10px 16px;
+                font-size: 12px;
+            }
+
+            /* Hero Section */
+            .hero {
+                padding: 40px 20px;
+            }
+
+            .hero-text h1 {
+                font-size: 32px;
+                letter-spacing: -1px;
+            }
+
+            .hero-text p {
+                font-size: 15px;
+            }
+
+            .hero-badge {
+                padding: 8px 16px;
+                font-size: 11px;
+            }
+
+            .hero-stats {
+                gap: 25px;
+                flex-wrap: wrap;
+            }
+
+            .stat-number {
+                font-size: 32px;
+            }
+
+            .stat-label {
+                font-size: 12px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn-primary, .btn-outline {
+                width: 100%;
+                padding: 16px 30px;
+                justify-content: center;
+            }
+
+            .hero-image-container img {
+                height: 300px;
+            }
+
+            /* Trust Section */
+            .trust-section {
+                padding: 50px 20px;
+            }
+
+            .trust-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 15px;
+            }
+
+            .trust-item {
+                padding: 25px 15px;
+            }
+
+            .trust-icon-wrapper {
+                width: 60px;
+                height: 60px;
+                margin-bottom: 15px;
+            }
+
+            .trust-icon-bg {
+                border-radius: 18px;
+            }
+
+            .trust-icon {
+                font-size: 28px;
+            }
+
+            .trust-number {
+                font-size: 28px;
+                margin-bottom: 8px;
+            }
+
+            .trust-text h3 {
+                font-size: 14px;
+            }
+
+            .trust-text p {
+                font-size: 11px;
+                line-height: 1.5;
+            }
+
+            /* Sections */
+            .features-section,
+            .products-section,
+            .benefits-section,
+            .care-section,
+            .testimonials-section,
+            .faq-section {
+                padding: 60px 20px;
+            }
+
+            .section-header {
+                margin-bottom: 40px;
+            }
+
+            .section-header::before {
+                top: -25px;
+                width: 50px;
+            }
+
+            .section-tag {
+                padding: 8px 16px;
+                font-size: 10px;
+                letter-spacing: 2px;
+            }
+
+            .section-header h2 {
+                font-size: 28px;
+                letter-spacing: -1px;
+            }
+
+            .section-header p {
+                font-size: 14px;
+            }
+
+            .decorative-line span {
+                width: 40px;
+            }
+
+            /* Features Grid */
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .feature-card {
+                border-radius: 20px;
+            }
+
+            .feature-image {
+                height: 180px;
+            }
+
+            .feature-content {
+                padding: 25px 20px;
+            }
+
+            .feature-icon-badge {
+                width: 65px;
+                height: 65px;
+                font-size: 28px;
+                margin-top: -60px;
+            }
+
+            .feature-number {
+                font-size: 48px;
+                top: 15px;
+                right: 15px;
+            }
+
+            .feature-content h3 {
+                font-size: 18px;
+            }
+
+            .feature-content p {
+                font-size: 14px;
+            }
+
+            /* Products Grid */
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .product-card {
+                border-radius: 24px;
+            }
+
+            .product-badge {
+                top: 15px;
+                left: 15px;
+                padding: 8px 14px;
+                font-size: 10px;
+            }
+
+            .product-image {
+                height: 260px;
+            }
+
+            .product-info {
+                padding: 25px;
+            }
+
+            .product-info h3 {
+                font-size: 20px;
+            }
+
+            .current-price {
+                font-size: 28px;
+            }
+
+            .old-price {
+                font-size: 16px;
+            }
+
+            /* Benefits & Care */
+            .benefits-content,
+            .care-content {
+                padding: 0;
+            }
+
+            .benefits-content h2,
+            .care-content h2 {
+                font-size: 28px;
+            }
+
+            .benefits-content > p,
+            .care-content > p,
+            .care-content .lead {
+                font-size: 15px;
+            }
+
+            .benefits-image-main img,
+            .care-image-main img {
+                height: 300px;
+                border-radius: 20px;
+            }
+
+            .benefits-floating-stats {
+                position: relative;
+                bottom: auto;
+                right: auto;
+                margin-top: 20px;
+                text-align: center;
+            }
+
+            .benefit-item {
+                padding: 20px;
+            }
+
+            .benefit-icon {
+                width: 45px;
+                height: 45px;
+                font-size: 22px;
+            }
+
+            .benefit-text h4 {
+                font-size: 16px;
+            }
+
+            .benefit-text p {
+                font-size: 13px;
+            }
+
+            .care-features {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .care-feature {
+                justify-content: center;
+            }
+
+            /* Testimonials */
+            .testimonials-grid,
+            .marketplace-grid {
+                gap: 20px;
+            }
+
+            .testimonial-card {
+                padding: 25px;
+                border-radius: 20px;
+            }
+
+            .testimonial-card::before {
+                font-size: 70px;
+                top: 20px;
+                right: 25px;
+            }
+
+            .testimonial-text {
+                font-size: 14px;
+            }
+
+            .author-avatar {
+                width: 45px;
+                height: 45px;
+                font-size: 16px;
+            }
+
+            /* Marketplace */
+            .marketplace-section {
+                padding: 80px 20px;
+            }
+
+            .marketplace-header h2 {
+                font-size: 28px;
+            }
+
+            .marketplace-card {
+                padding: 25px;
+            }
+
+            .marketplace-quote {
+                font-size: 14px;
+            }
+
+            /* FAQ */
+            .faq-question {
+                padding: 20px;
+            }
+
+            .faq-question h3 {
+                font-size: 15px;
+                padding-right: 15px;
+            }
+
+            .faq-toggle {
+                width: 35px;
+                height: 35px;
+                font-size: 20px;
+            }
+
+            .faq-answer p {
+                padding: 0 20px 20px;
+                font-size: 14px;
+            }
+
+            /* CTA Section */
+            .cta-section {
+                padding: 80px 20px;
+            }
+
+            .cta-badge {
+                padding: 10px 20px;
+                font-size: 11px;
+            }
+
+            .cta-content h2 {
+                font-size: 28px;
+                line-height: 1.3;
+            }
+
+            .cta-content > p {
+                font-size: 15px;
+            }
+
+            .cta-guarantees {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .cta-guarantee {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .btn-cta {
+                width: 100%;
+                padding: 18px 30px;
+                font-size: 16px;
+                justify-content: center;
+            }
+
+            .cta-trust {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            /* Footer */
+            footer {
+                padding: 50px 20px 20px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 35px;
+                text-align: center;
+            }
+
+            .footer-brand {
+                grid-column: span 1;
+            }
+
+            .footer-logo {
+                font-size: 28px;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+
+            .footer-section h3 {
+                font-size: 14px;
+                margin-bottom: 15px;
+            }
+
+            .footer-section ul li {
+                margin-bottom: 10px;
+            }
+
+            .footer-section a {
+                font-size: 14px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+                padding-top: 25px;
+            }
+
+            .footer-bottom p {
+                font-size: 12px;
+            }
+
+            .payment-methods {
+                gap: 12px;
+            }
+
+            .payment-methods i {
+                font-size: 24px;
+            }
+
+            .footer-credit {
+                padding: 20px 0;
+                margin-top: 20px;
+            }
+
+            .footer-credit p {
+                font-size: 12px;
+            }
+
+            /* Back to Top */
+            .back-to-top {
+                width: 50px;
+                height: 50px;
+                bottom: 25px;
+                right: 25px;
+                font-size: 20px;
+            }
+
+            /* Hide cursor glow on mobile */
+            .cursor-glow {
+                display: none;
+            }
+
+            /* Preloader */
+            .preloader-logo {
+                font-size: 40px;
+                margin-bottom: 40px;
+            }
+
+            .preloader-hexagon {
+                width: 80px;
+                height: 80px;
+            }
+
+            .hexagon-container {
+                width: 60px;
+                height: 60px;
+            }
+
+            .orbit-container {
+                width: 110px;
+                height: 110px;
+            }
+
+            .orbit-dot {
+                width: 10px;
+                height: 10px;
+            }
+
+            .preloader-icon {
+                font-size: 24px;
+            }
+
+            .preloader-text {
+                font-size: 11px;
+                letter-spacing: 4px;
+                margin-top: 35px;
+            }
+
+            .preloader-progress {
+                width: 180px;
+                margin-top: 20px;
+            }
+        }
+
+        /* Extra Small Phones */
+        @media (max-width: 380px) {
+            .hero-text h1 {
+                font-size: 26px;
+            }
+
+            .stat-number {
+                font-size: 26px;
+            }
+
+            .hero-stats {
+                gap: 20px;
+            }
+
+            .trust-content {
+                grid-template-columns: 1fr;
+            }
+
+            .trust-item {
+                padding: 30px 25px;
+            }
+
+            .section-header h2 {
+                font-size: 24px;
+            }
+
+            .benefits-content h2,
+            .care-content h2,
+            .cta-content h2 {
+                font-size: 24px;
+            }
+
+            .product-info h3 {
+                font-size: 18px;
+            }
+
+            .current-price {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body class="loading">
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Premium Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-content">
+            <div class="preloader-logo">Life<span>Shift</span></div>
+            
+            <div class="preloader-hexagon">
+                <!-- Orbiting Dots -->
+                <div class="orbit-container">
+                    <div class="orbit-dot"></div>
+                    <div class="orbit-dot"></div>
+                    <div class="orbit-dot"></div>
+                    <div class="orbit-dot"></div>
+                </div>
+                
+                <!-- Hexagon SVG -->
+                <div class="hexagon-container">
+                    <div class="hexagon">
+                        <svg viewBox="0 0 100 100">
+                            <defs>
+                                <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#d4af37"/>
+                                    <stop offset="50%" style="stop-color:#f4d03f"/>
+                                    <stop offset="100%" style="stop-color:#d4af37"/>
+                                </linearGradient>
+                            </defs>
+                            <polygon points="50,5 95,27.5 95,72.5 50,95 5,72.5 5,27.5"/>
+                        </svg>
+                    </div>
+                </div>
+                
+                <!-- Center Icon -->
+                <div class="preloader-icon">✨</div>
+            </div>
+            
+            <div class="preloader-text">
+                <span>L</span><span>O</span><span>A</span><span>D</span><span>I</span><span>N</span><span>G</span>
+            </div>
+            
+            <div class="preloader-progress">
+                <div class="preloader-progress-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background Grid -->
+    <div class="bg-grid"></div>
+
+    <!-- Cursor Glow -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+    <!-- Ambient Glow Orbs -->
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        🔥 GRATIS VERZENDING <span>•</span> 30 DAGEN RETOUR <span>•</span> 10.000+ TEVREDEN KLANTEN
+    </div>
+
+    <!-- Navigation -->
+    <header>
+        <nav>
+            <a href="#" class="logo">Life<span>Shift</span></a>
+            <ul class="nav-links">
+                <li><a href="#features">Voordelen</a></li>
+                <li><a href="#products">Producten</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-cta">
+                <a href="#products" class="btn-cart">🛒 Winkelwagen</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="hero-badge">
+                    <div class="pulse"></div>
+                    <span>Al 5+ Jaar Nederlands Vertrouwd</span>
+                </div>
+                <h1>Ultieme <span class="gradient-text">Warmte & Comfort</span> Voor Thuis</h1>
+                <p>Premium warmtekussens van topkwaliteit. Bespaar op je energierekening en geniet van therapeutische warmte. Ontdek waarom 10.000+ klanten ons vertrouwen.</p>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">10K+</span>
+                        <span class="stat-label">Klanten</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">4.8★</span>
+                        <span class="stat-label">Beoordeling</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">5+</span>
+                        <span class="stat-label">Jaar Ervaring</span>
+                    </div>
+                </div>
+
+                <div class="hero-buttons">
+                    <a href="#products" class="btn-primary">Shop Nu →</a>
+                    <a href="#testimonials" class="btn-outline">Lees Reviews</a>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <div class="hero-image-container">
+                    <img src="https://images.unsplash.com/photo-1631049035182-249067d7618e?w=800&h=700&fit=crop" alt="Premium Lifeshift Warmtekussen">
+                </div>
+                <div class="floating-card card-1">
+                    <div class="card-icon">🛡️</div>
+                    <div class="card-text">Auto Shut-Off</div>
+                    <div class="card-subtext">Veilig & Zorgeloos</div>
+                </div>
+                <div class="floating-card card-2">
+                    <div class="card-icon">⭐</div>
+                    <div class="card-text">4.8/5 Rating</div>
+                    <div class="card-subtext">10.000+ Reviews</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Badges - Premium Display -->
+    <section class="trust-section">
+        <div class="trust-content">
+            <div class="trust-item">
+                <div class="trust-icon-wrapper">
+                    <div class="trust-icon-bg"></div>
+                    <div class="trust-icon">🚚</div>
+                </div>
+                <div class="trust-number">100%</div>
+                <div class="trust-text">
+                    <h3>Gratis Verzending</h3>
+                    <p>Op alle bestellingen binnen Nederland & België, zonder minimumbedrag</p>
+                </div>
+                <div class="trust-divider"></div>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon-wrapper">
+                    <div class="trust-icon-bg"></div>
+                    <div class="trust-icon">🔒</div>
+                </div>
+                <div class="trust-number">SSL</div>
+                <div class="trust-text">
+                    <h3>Veilig Betalen</h3>
+                    <p>256-bit SSL encryptie voor 100% veilige transacties</p>
+                </div>
+                <div class="trust-divider"></div>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon-wrapper">
+                    <div class="trust-icon-bg"></div>
+                    <div class="trust-icon">↩️</div>
+                </div>
+                <div class="trust-number">30</div>
+                <div class="trust-text">
+                    <h3>Dagen Retour</h3>
+                    <p>Niet tevreden? Volledige terugbetaling, geen vragen gesteld</p>
+                </div>
+                <div class="trust-divider"></div>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon-wrapper">
+                    <div class="trust-icon-bg"></div>
+                    <div class="trust-icon">⭐</div>
+                </div>
+                <div class="trust-number">4.8</div>
+                <div class="trust-text">
+                    <h3>10.000+ Reviews</h3>
+                    <p>Gemiddelde score van tevreden klanten op grote marktplaatsen</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <div class="section-header">
+            <span class="section-tag"><span class="tag-dot"></span>Waarom Lifeshift</span>
+            <h2>Premium Kwaliteit, <span class="gold">Doordachte</span> Functies</h2>
+            <p>Ontdek wat onze warmtekussens zo bijzonder maakt. Elke functie is ontworpen voor maximaal comfort en veiligheid.</p>
+            <div class="decorative-line">
+                <span></span>
+                <div class="diamond"></div>
+                <span></span>
+            </div>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-number">01</div>
+                <div class="feature-image">
+                    <img src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=500&h=400&fit=crop" alt="Automatische Uitschakeling">
+                </div>
+                <div class="feature-content">
+                    <div class="feature-icon-badge">🛡️</div>
+                    <h3>Automatische Uitschakeling</h3>
+                    <p>Veilige timer met 30/60/90/120 min opties. Valt automatisch uit voor zorgeloos gebruik.</p>
+                    <a href="#products" class="feature-link">Meer Info →</a>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-number">02</div>
+                <div class="feature-image">
+                    <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=500&h=400&fit=crop" alt="Gerichte Pijnverlichting">
+                </div>
+                <div class="feature-content">
+                    <div class="feature-icon-badge">🎯</div>
+                    <h3>Gerichte Pijnverlichting</h3>
+                    <p>Diepe warmte dringt door tot vermoeide spieren en verbetert de bloedsomloop.</p>
+                    <a href="#products" class="feature-link">Meer Info →</a>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-number">03</div>
+                <div class="feature-image">
+                    <img src="https://images.unsplash.com/photo-1582735689369-4fe89db7114c?w=500&h=400&fit=crop" alt="Wasbaar">
+                </div>
+                <div class="feature-content">
+                    <div class="feature-icon-badge">🧼</div>
+                    <h3>Eenvoudig Wasbaar</h3>
+                    <p>Ultra-zacht materiaal dat eenvoudig in de wasmachine kan. Hygiënisch en praktisch!</p>
+                    <a href="#products" class="feature-link">Meer Info →</a>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-number">04</div>
+                <div class="feature-image">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&h=400&fit=crop" alt="6 Temperaturen">
+                </div>
+                <div class="feature-content">
+                    <div class="feature-icon-badge">🌡️</div>
+                    <h3>6 Temperatuurstanden</h3>
+                    <p>Van mild warm tot extra heet - kies de perfecte temperatuur voor jouw comfort.</p>
+                    <a href="#products" class="feature-link">Meer Info →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section" id="products">
+        <div class="section-header">
+            <span class="section-tag"><span class="tag-dot"></span>Onze Collectie</span>
+            <h2>Premium <span class="gold">Warmtekussens</span></h2>
+            <p>Bespaar op je energierekening door warmtekussens te gebruiken. Kies het perfecte product voor jouw behoeften.</p>
+            <div class="decorative-line">
+                <span></span>
+                <div class="diamond"></div>
+                <span></span>
+            </div>
+        </div>
+        
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-badge">BESTSELLER</div>
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1631049035182-249067d7618e?w=700&h=500&fit=crop" alt="Premium Warmtekussen">
+                </div>
+                <div class="product-info">
+                    <div class="product-rating">
+                        <div class="stars">★★★★★</div>
+                        <span class="rating-count">(2,847 reviews)</span>
+                    </div>
+                    <h3>Premium Warmtekussen</h3>
+                    <p class="product-description">Ultra-zacht warmtekussen met 6 temperatuurstanden, automatische timer en afstandsbediening.</p>
+                    <ul class="product-features-list">
+                        <li>6 Temperatuurstanden</li>
+                        <li>Automatische uitschakeling</li>
+                        <li>Wasbaar materiaal</li>
+                    </ul>
+                    <div class="product-price">
+                        <span class="current-price">€39,95</span>
+                        <span class="old-price">€59,95</span>
+                        <span class="discount-badge">-33%</span>
+                    </div>
+                    <button class="btn-add-cart">🛒 In Winkelwagen</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-badge">POPULAIR</div>
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?w=700&h=500&fit=crop" alt="Voetenwarmer Deluxe">
+                </div>
+                <div class="product-info">
+                    <div class="product-rating">
+                        <div class="stars">★★★★★</div>
+                        <span class="rating-count">(1,523 reviews)</span>
+                    </div>
+                    <h3>Voetenwarmer Deluxe</h3>
+                    <p class="product-description">Luxe elektrische voetenwarmer met pluche voering. Heerlijk warme voeten tijdens koude avonden.</p>
+                    <ul class="product-features-list">
+                        <li>Zacht pluche materiaal</li>
+                        <li>Snelle opwarming</li>
+                        <li>Energiezuinig</li>
+                    </ul>
+                    <div class="product-price">
+                        <span class="current-price">€34,95</span>
+                        <span class="old-price">€49,95</span>
+                        <span class="discount-badge">-30%</span>
+                    </div>
+                    <button class="btn-add-cart">🛒 In Winkelwagen</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-badge">NIEUW</div>
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=700&h=500&fit=crop" alt="XL Comfort Deken">
+                </div>
+                <div class="product-info">
+                    <div class="product-rating">
+                        <div class="stars">★★★★★</div>
+                        <span class="rating-count">(987 reviews)</span>
+                    </div>
+                    <h3>XL Comfort Deken</h3>
+                    <p class="product-description">Extra grote verwarmde deken voor het hele lichaam. Ideaal voor op de bank of in bed.</p>
+                    <ul class="product-features-list">
+                        <li>Extra grote afmetingen</li>
+                        <li>Dubbelzijdig gebruik</li>
+                        <li>9 Warmtezones</li>
+                    </ul>
+                    <div class="product-price">
+                        <span class="current-price">€59,95</span>
+                        <span class="old-price">€89,95</span>
+                        <span class="discount-badge">-33%</span>
+                    </div>
+                    <button class="btn-add-cart">🛒 In Winkelwagen</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits-section">
+        <div class="benefits-container">
+            <div class="benefits-visual">
+                <div class="benefits-image-main">
+                    <img src="https://images.unsplash.com/photo-1507652313519-d4e9174996dd?w=800&h=700&fit=crop" alt="Ontspannen met warmtekussen">
+                </div>
+                <div class="benefits-floating-stats">
+                    <div class="stat-big">98%</div>
+                    <div class="stat-text">Klanttevredenheid</div>
+                </div>
+            </div>
+            
+            <div class="benefits-content">
+                <span class="benefits-tag">Warme Winters</span>
+                <h2>Ontspan met onze Warmtekussens</h2>
+                <p>Ontsnap aan de stress van het dagelijks leven. Diepe warmte dringt door tot vermoeide spieren, bevordert ontspanning en verbetert de bloedsomloop.</p>
+                
+                <div class="benefits-list">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">✨</div>
+                        <div class="benefit-text">
+                            <h4>Diepe Ontspanning</h4>
+                            <p>Therapeutische warmte verlicht spierspanning en bevordert welzijn.</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">💪</div>
+                        <div class="benefit-text">
+                            <h4>Spierherstel</h4>
+                            <p>Perfect na een workout of lange werkdag. Versnel je herstel.</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">🌙</div>
+                        <div class="benefit-text">
+                            <h4>Betere Nachtrust</h4>
+                            <p>Warmte helpt je lichaam ontspannen voor een diepere slaap.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <a href="#products" class="btn-primary">Bekijk Producten →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Easy Care Section -->
+    <section class="care-section">
+        <div class="care-container">
+            <div class="care-content">
+                <h2>Eenvoudig te Wassen</h2>
+                <p class="lead">Ontdek de luxe van Lifeshift warmtekussens, vervaardigd uit ultra-zacht materiaal voor ongeëvenaarde thermische prestaties.</p>
+                <p>Geniet niet alleen van de weldadige warmte, maar ook van het gemak: onze kussens zijn eenvoudig in de wasmachine te wassen. Ervaar de perfecte combinatie van warmte, comfort en praktisch onderhoud.</p>
+                
+                <div class="care-features">
+                    <div class="care-feature">
+                        <span class="icon">🧺</span>
+                        <span>Machine Wasbaar</span>
+                    </div>
+                    <div class="care-feature">
+                        <span class="icon">🌿</span>
+                        <span>Hypoallergeen</span>
+                    </div>
+                    <div class="care-feature">
+                        <span class="icon">♻️</span>
+                        <span>Duurzaam</span>
+                    </div>
+                </div>
+                
+                <a href="#products" class="btn-primary">Ontdek Meer →</a>
+            </div>
+            
+            <div class="care-visual">
+                <div class="care-image-main">
+                    <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&h=700&fit=crop" alt="Wasbaar warmtekussen">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section" id="testimonials">
+        <div class="section-header">
+            <span class="section-tag"><span class="tag-dot"></span>Klantreviews</span>
+            <h2>Wat Onze <span class="gold">Klanten</span> Zeggen</h2>
+            <p>Meer dan 10.000 tevreden klanten delen hun ervaring met Lifeshift warmtekussens.</p>
+            <div class="decorative-line">
+                <span></span>
+                <div class="diamond"></div>
+                <span></span>
+            </div>
+        </div>
+        
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <div class="verified-badge">✓ Geverifieerd</div>
+                </div>
+                <p class="testimonial-text">"Absoluut de beste aankoop dit jaar! Het warmtekussen helpt enorm tegen mijn rugpijn na lange werkdagen. De temperatuurregeling werkt perfect en het materiaal is heerlijk zacht."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">SvD</div>
+                    <div class="author-info">
+                        <h4>Sophie van Dijk</h4>
+                        <p>2 weken geleden</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <div class="verified-badge">✓ Geverifieerd</div>
+                </div>
+                <p class="testimonial-text">"Gebruik het dagelijks tijdens het thuiswerken. Perfecte warmte, niet te heet maar wel lekker comfortabel. De timer functie is super handig. Top service ook!"</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">MB</div>
+                    <div class="author-info">
+                        <h4>Mark Bakker</h4>
+                        <p>3 weken geleden</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <div class="verified-badge">✓ Geverifieerd</div>
+                </div>
+                <p class="testimonial-text">"Gekocht voor mijn moeder en ze is er dol op! De voetenwarmer is een uitkomst tijdens de koude wintermaanden. Makkelijk schoon te maken en de afstandsbediening werkt perfect."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">LJ</div>
+                    <div class="author-info">
+                        <h4>Linda Jansen</h4>
+                        <p>1 maand geleden</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marketplace Reviews -->
+    <section class="marketplace-section">
+        <div class="marketplace-container">
+            <div class="marketplace-header">
+                <h2>Wat Denken Lifeshift Gebruikers?</h2>
+                <p>Echte reviews van onze tevreden klanten op grote marktplaatsen</p>
+            </div>
+            
+            <div class="marketplace-grid">
+                <div class="marketplace-card">
+                    <div class="marketplace-source">
+                        <span class="source-tag">Marktplaats Review</span>
+                    </div>
+                    <div class="marketplace-stars">★★★★★</div>
+                    <p class="marketplace-quote">"Werkt geweldig, met diverse warmtestanden en 6 verschillende timers: 30/60/90/120 minuten. Het geeft een veilig gevoel. Heerlijke warmte en veelzijdig!"</p>
+                    <div class="marketplace-author">
+                        <span class="name">Split</span>
+                        <span class="location">📍 Papendrecht</span>
+                    </div>
+                </div>
+                
+                <div class="marketplace-card">
+                    <div class="marketplace-source">
+                        <span class="source-tag">Marktplaats Review</span>
+                    </div>
+                    <div class="marketplace-stars">★★★★★</div>
+                    <p class="marketplace-quote">"Het kussen wordt aangenaam warm op stand 4 van de 6 en de maat is voor mij zeer geschikt."</p>
+                    <div class="marketplace-author">
+                        <span class="name">My15</span>
+                        <span class="location">📍 Gent</span>
+                    </div>
+                </div>
+                
+                <div class="marketplace-card">
+                    <div class="marketplace-source">
+                        <span class="source-tag">Marktplaats Review</span>
+                    </div>
+                    <div class="marketplace-stars">★★★★★</div>
+                    <p class="marketplace-quote">"Heel goed, hij heeft 6 warmtestanden dus je kunt hem lekker warm krijgen. Je kunt ook de tijd instellen..."</p>
+                    <div class="marketplace-author">
+                        <span class="name">Alienoo</span>
+                        <span class="location">📍 Nijmegen</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section" id="faq">
+        <div class="section-header">
+            <span class="section-tag"><span class="tag-dot"></span>Veelgestelde Vragen</span>
+            <h2>Heb je <span class="gold">Vragen?</span></h2>
+            <p>Alles wat je wilt weten over onze warmtekussens</p>
+            <div class="decorative-line">
+                <span></span>
+                <div class="diamond"></div>
+                <span></span>
+            </div>
+        </div>
+        
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>Wat is de levertijd?</h3>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Wij verzenden alle bestellingen binnen 1-2 werkdagen. De levering duurt gemiddeld 2-4 werkdagen binnen Nederland en België. Je ontvangt een track & trace code zodra je bestelling is verzonden.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>Wat gebeurt er als ik niet tevreden ben met mijn bestelling?</h3>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Je kunt het product binnen 30 dagen na ontvangst retourneren voor een volledige terugbetaling. Neem contact op met onze klantenservice en wij regelen alles voor je. Geen vragen, geen gedoe!</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>Wanneer is de klantenservice bereikbaar?</h3>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Onze klantenservice is bereikbaar van maandag t/m vrijdag van 9:00 tot 17:00 uur. Je kunt ons bereiken via email op support@lifeshift.nl of telefonisch op +31 6 29830992.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>Wat zijn de verzendkosten?</h3>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Verzending is GRATIS binnen Nederland en België! Voor andere landen binnen Europa hanteren wij een vast tarief van €4,95.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>Zijn de warmtekussens veilig om te gebruiken tijdens het slapen?</h3>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Ja, onze warmtekussens zijn uitgerust met een automatische uitschakelfunctie die instelbaar is op 30, 60, 90 of 120 minuten. Dit zorgt voor een veilig gebruik, zelfs als je in slaap valt.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section - Premium -->
+    <section class="cta-section">
+        <div class="cta-decoration cta-decoration-1"></div>
+        <div class="cta-decoration cta-decoration-2"></div>
+        <div class="cta-decoration cta-decoration-3"></div>
+        
+        <div class="cta-content">
+            <div class="cta-badge">
+                <span>⚡</span>
+                Speciale Aanbieding
+            </div>
+            <h2>Klaar voor <span class="cta-gold">Ultieme Warmte</span> & Comfort?</h2>
+            <p>Sluit je aan bij meer dan 10.000 tevreden klanten en ontdek waarom Lifeshift de #1 keuze is voor premium warmtekussens in Nederland.</p>
+            
+            <div class="cta-guarantees">
+                <div class="cta-guarantee">
+                    <span class="check">✓</span>
+                    Gratis Verzending
+                </div>
+                <div class="cta-guarantee">
+                    <span class="check">✓</span>
+                    30 Dagen Retour
+                </div>
+                <div class="cta-guarantee">
+                    <span class="check">✓</span>
+                    2 Jaar Garantie
+                </div>
+            </div>
+            
+            <div class="cta-buttons">
+                <a href="#products" class="btn-cta">Shop Nu met Korting →</a>
+                <a href="#testimonials" class="btn-cta-secondary">Lees Reviews →</a>
+            </div>
+
+            <div class="cta-trust">
+                <div class="cta-trust-item">
+                    <span>🔒</span>
+                    Veilig Betalen
+                </div>
+                <div class="cta-trust-item">
+                    <span>📦</span>
+                    Snelle Levering
+                </div>
+                <div class="cta-trust-item">
+                    <span>⭐</span>
+                    4.8/5 Rating
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="#" class="footer-logo">Life<span>Shift</span></a>
+                <p>De specialist in premium warmtekussens sinds 2019. Kwaliteit, comfort en klanttevredenheid staan bij ons centraal.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+                    <a href="#" class="social-link" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Lifeshift</h3>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#products">Warmtekussens</a></li>
+                    <li><a href="#">Over Ons</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Klantenservice</h3>
+                <ul>
+                    <li><a href="#faq">Veelgestelde Vragen</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#">Warmtekussen Blog</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Beleid</h3>
+                <ul>
+                    <li><a href="#">Privacybeleid</a></li>
+                    <li><a href="#">Retourbeleid</a></li>
+                    <li><a href="#">Verzendbeleid</a></li>
+                    <li><a href="#">Algemene Voorwaarden</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section footer-contact">
+                <h3>Contact</h3>
+                <p><strong>Bedrijfsadres:</strong><br>HW Mesdagstraat 10 B<br>9718 HG Groningen</p>
+                <p><strong>Telefoon:</strong><br>+31 6 29830992</p>
+                <p><strong>Email:</strong><br>support@lifeshift.nl</p>
+                <p><strong>KvK:</strong> 73609978</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>© 2025 Lifeshift - Alle rechten voorbehouden</p>
+            <div class="payment-methods">
+                <i class="fab fa-cc-visa"></i>
+                <i class="fab fa-cc-mastercard"></i>
+                <i class="fab fa-cc-paypal"></i>
+                <i class="fab fa-apple-pay"></i>
+                <i class="fab fa-google-pay"></i>
+            </div>
+        </div>
+        <div class="footer-credit">
+            <p>Crafted with <span class="heart">♥</span> by <span class="credit-name">Mahedi</span></p>
+        </div>
+    </footer>
+
+    <script>
+        // Premium Preloader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const preloader = document.getElementById('preloader');
+                preloader.classList.add('fade-out');
+                document.body.classList.remove('loading');
+                
+                // Trigger entrance animations after preloader
+                setTimeout(() => {
+                    document.querySelectorAll('.animate-on-load').forEach((el, index) => {
+                        setTimeout(() => {
+                            el.classList.add('animated');
+                        }, index * 100);
+                    });
+                }, 300);
+            }, 2500);
+        });
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                const isActive = item.classList.contains('active');
+                
+                document.querySelectorAll('.faq-item').forEach(faq => {
+                    faq.classList.remove('active');
+                });
+                
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add to cart animation
+        document.querySelectorAll('.btn-add-cart').forEach(button => {
+            button.addEventListener('click', function() {
+                this.innerHTML = '✓ Toegevoegd!';
+                this.style.background = '#22c55e';
+                setTimeout(() => {
+                    this.innerHTML = '🛒 In Winkelwagen';
+                    this.style.background = '';
+                }, 2000);
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card, .product-card, .testimonial-card, .benefit-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+
+        // Back to Top Button
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Scroll Progress Bar
+        const scrollProgress = document.getElementById('scrollProgress');
+        window.addEventListener('scroll', () => {
+            const windowHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrolled = (window.scrollY / windowHeight) * 100;
+            scrollProgress.style.width = scrolled + '%';
+        });
+
+        // Cursor Glow Effect (Desktop only)
+        const cursorGlow = document.getElementById('cursorGlow');
+        if (window.innerWidth > 768) {
+            document.addEventListener('mousemove', (e) => {
+                cursorGlow.style.left = e.clientX + 'px';
+                cursorGlow.style.top = e.clientY + 'px';
+            });
+        } else {
+            cursorGlow.style.display = 'none';
+        }
+
+        // Parallax effect for orbs on scroll
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            document.querySelectorAll('.glow-orb').forEach((orb, index) => {
+                const speed = 0.1 + (index * 0.05);
+                orb.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
